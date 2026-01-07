@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:replace="${title} :: text">Ứng dụng nhân viên</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<!-- Header / Menu -->
+<header>
+    <nav>
+        <a th:href="@{/employees}">Danh sách nhân viên</a> |
+        <a th:href="@{/employees/new}">Thêm nhân viên</a>
+    </nav>
+    <hr>
+</header>
+
+<!-- Nội dung chính -->
+<main th:replace="${content}"></main>
+
+<!-- Footer -->
+<footer>
+    <hr>
+    <p>© 2026 Công ty ABC. All rights reserved.</p>
+</footer>
+</body>
+</html>

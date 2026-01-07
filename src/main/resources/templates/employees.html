@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="_layout :: content">
+<head>
+  <title th:fragment="title">Danh sách nhân viên</title>
+</head>
+
+<div th:fragment="content">
+  <h2>Danh sách nhân viên</h2>
+
+  <table border="1">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Tên</th>
+      <th>Email</th>
+      <th>Chức vụ</th>
+      <th>Hành động</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="emp : ${employees}">
+      <td th:text="${emp.id}"></td>
+      <td th:text="${emp.name}"></td>
+      <td th:text="${emp.email}"></td>
+      <td th:text="${emp.position}"></td>
+      <td>
+        <a th:href="@{'/employees/edit/' + ${emp.id}}">Sửa</a> |
+        <a th:href="@{'/employees/delete/' + ${emp.id}}"
+           th:if="${emp.id != null}">Xóa</a>
+      </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(employees)}">
+      <td colspan="5">Không có nhân viên nào</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
